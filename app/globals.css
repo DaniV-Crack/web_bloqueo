@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --surface-2: #eff4f6;
+  --ink: #14232b;
+  --muted: #5d6e77;
+  --line: #dce4e7;
+  --accent: #1b5e78;
+  --accent-ink: #ffffff;
+  --good: #1c7f55;
+  --bad: #c42d34;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #151f25;
+  --surface: #1d2b32;
+  --surface-2: #243540;
+  --ink: #e4ecef;
+  --muted: #a2b5be;
+  --line: #33464f;
+  --accent: #5bb4d0;
+  --accent-ink: #0f1a1f;
+  --good: #4cc38a;
+  --bad: #ff7076;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Leaflet: adapta popups y controles al tema */
+html .leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface-2);
+}
+html .leaflet-popup-content-wrapper, html .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+html .leaflet-popup-content-wrapper {
+  border-radius: 6px;
+}
+html .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+html .leaflet-bar a, html .leaflet-bar a:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+html .leaflet-container a.leaflet-popup-close-button {
+  color: var(--muted);
+}
+html .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 80%, transparent) !important;
+  color: var(--muted) !important;
+  font-size: 10px;
+}
+html .leaflet-control-attribution a {
+  color: var(--muted) !important;
+}
+
+/* Mapa base de OpenStreetMap en modo oscuro */
+html .tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+}
+
+/* Recharts: quita el contorno del foco con ratón */
+.recharts-wrapper :focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
